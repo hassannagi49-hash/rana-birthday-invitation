@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3b101d">
+<title>For Rana — A Birthday Date</title>
+<style>
+:root{color-scheme:dark;--bg:#35101c;--panel:#4a1b2a;--cream:#fff7ed;--rose:#e2a6b0;--gold:#dfbd83}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Georgia,serif}
+main{width:min(100% - 28px,680px);margin:auto}
+section{padding:46px 20px}
+.hero{min-height:88svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.eyebrow{font:11px/1.6 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(48px,13vw,82px);font-weight:400;line-height:.98;margin:20px 0}
+h1 em{color:var(--rose);font-weight:400}
+h2{font-size:30px;font-weight:400;color:#f4d9d8;margin:12px 0 18px}
+p{line-height:1.7}
+.sub{font-size:18px;max-width:470px;color:#f2dfe0}
+.line{width:64px;height:1px;background:var(--gold);margin:20px auto}
+.panel{margin:16px 0;background:var(--panel);border:1px solid #8e624b;border-radius:20px;text-align:center;padding:28px 20px}
+.btn{display:inline-block;margin-top:14px;padding:14px 22px;border:1px solid var(--gold);border-radius:30px;color:var(--cream);text-decoration:none;font:12px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.item{padding:15px 8px;border:1px solid #805363;border-radius:12px;line-height:1.5}
+.item small{display:block;color:var(--gold);font:10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+.item strong{font-size:16px;font-weight:400}
+.letter{text-align:left;font-size:17px;line-height:1.85}
+.sign{text-align:right;color:var(--rose);font-style:italic;margin-top:18px}
+.count{display:flex;justify-content:center;gap:8px;margin:20px 0}
+.unit{min-width:60px;padding:10px 5px;background:#35101c;border-radius:10px}
+.unit b{display:block;font-size:25px;font-weight:400}
+.unit small{font:9px Arial,sans-serif;letter-spacing:.12em;color:var(--gold)}
+button{background:transparent;color:var(--cream);border:1px solid var(--gold);border-radius:30px;padding:15px 24px;font:12px Arial,sans-serif;letter-spacing:.12em}
+#yesMessage{display:none;color:var(--gold)}
+footer{text-align:center;padding:30px 10px 44px;color:#d9b7ae;font:10px Arial,sans-serif;letter-spacing:.12em}
+#invite{display:none}
+@media(max-width:370px){.panel{padding:24px 14px}.grid{gap:7px}.item strong{font-size:14px}.unit{min-width:54px}}
+</style>
+</head>
+<body>
+<main>
+<section id="locked" class="hero">
+<div class="eyebrow">A little something for you</div>
+<h1>For <em>Rana</em></h1><div class="line"></div>
+<p class="sub">Some moments are worth waiting for.<br>This little surprise will be ready for you soon.</p>
+<div class="eyebrow">A surprise is on its way · 13 December</div>
+</section>
+<div id="invite">
+<section class="hero">
+<div class="eyebrow">An invitation made with love</div>
+<h1>Hey,<br><em>Birthday Girl.</em></h1><div class="line"></div>
+<p class="sub">Rana, I have one more beautiful evening planned for us before a new chapter begins.</p>
+<a class="btn" href="#date">Your invitation</a>
+</section>
+<section class="panel" id="date">
+<div class="eyebrow">Save this evening</div>
+<h2>Sunday, December 20, 2026</h2>
+<p class="sub">Be ready at <strong>4:00 PM</strong>.<br>Let's watch the sunset together.</p>
+<div class="count" aria-label="Countdown">
+<div class="unit"><b id="d">--</b><small>DAYS</small></div>
+<div class="unit"><b id="h">--</b><small>HOURS</small></div>
+<div class="unit"><b id="m">--</b><small>MINUTES</small></div>
+<div class="unit"><b id="s">--</b><small>SECONDS</small></div>
+</div>
+<div class="grid">
+<div class="item"><small>Be ready</small><strong>4:00 PM</strong></div>
+<div class="item"><small>Destination</small><strong>Revolving Restaurant<br>Cairo Tower</strong></div>
+<div class="item" style="grid-column:1/-1"><small>Dress code</small><strong>Formal dress is preferable</strong></div>
+</div>
+<a class="btn" href="https://maps.app.goo.gl/JvRxN7DEGRTnL83s8?g_st=ic" target="_blank" rel="noopener">Open our exact location</a>
+</section>
+<section class="panel">
+<div class="eyebrow">A little note from me</div><h2>Before the next chapter</h2>
+<div class="letter">Rana,<br><br>
+Before I leave for Spain and we get used to being a little farther apart, I wanted us to have an evening that is just ours — a beautiful sunset, a special dinner, and another memory to keep close.<br><br>
+I may be starting a new chapter in another country, but that doesn't change how much you mean to me. Distance will only make the moments we share even more precious.<br><br>
+So, save this evening for us. You deserve to feel celebrated, loved, and very special — not just on your birthday, but every day.
+<div class="sign">With all my love,<br>Hassan</div></div>
+</section>
+<section class="panel">
+<div class="eyebrow">One important question</div><h2>Will you be my date?</h2>
+<p class="sub">Sunset, dinner, and one more memory together?</p>
+<button id="yes" type="button">YES, OF COURSE ♥</button>
+<p id="yesMessage" aria-live="polite">Then it's a date. I can't wait to see you. ♥</p>
+</section>
+<footer>MADE WITH LOVE · FOR RANA · SUNDAY, DECEMBER 20, 2026</footer>
+</div>
+</main>
+<script>
+(function(){
+  var now=new Date(), unlock=new Date("2026-12-13T00:00:00+02:00");
+  var locked=now<unlock;
+  document.getElementById("locked").style.display=locked?"flex":"none";
+  document.getElementById("invite").style.display=locked?"none":"block";
+  if(!locked){
+    var target=new Date("2026-12-20T16:00:00+02:00");
+    function tick(){
+      var n=Math.max(0,target-new Date()), vals=[Math.floor(n/86400000),Math.floor(n/3600000)%24,Math.floor(n/60000)%60,Math.floor(n/1000)%60], ids=["d","h","m","s"];
+      for(var i=0;i<4;i++)document.getElementById(ids[i]).textContent=String(vals[i]).padStart(2,"0");
+    }
+    tick();setInterval(tick,1000);
+  }
+  document.getElementById("yes").addEventListener("click",function(){
+    document.getElementById("yesMessage").style.display="block";
+    this.textContent="IT'S A DATE ♥";
+  });
+})();
+</script>
+</body>
+</html>
