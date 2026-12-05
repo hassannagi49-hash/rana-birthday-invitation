@@ -70,6 +70,16 @@ footer{text-align:center;padding:28px 10px 48px;color:#d9b7ae;font:9px Arial,san
 .reveal.visible{opacity:1;transform:none}
 @media(max-width:390px){.nav{gap:2px}.nav a{font-size:9px;padding:8px 7px}.details{gap:7px}.detail{padding:13px 6px}.unit{min-width:55px}.count{gap:5px}.photo-grid{gap:7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Private memories album lock */
+.memory-lock{max-width:390px;margin:24px auto 8px;padding:25px 20px;border:1px solid rgba(227,193,138,.48);border-radius:18px;background:rgba(35,9,18,.42)}
+.lock-mark{font-size:28px;color:var(--gold);margin-bottom:8px}
+.memory-lock p{margin:8px 0 16px;color:#f2dfe0}
+.lock-form{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.lock-form input{width:150px;padding:13px 14px;border:1px solid rgba(227,193,138,.65);border-radius:28px;background:#fff7ed;color:#35101c;text-align:center;font:18px Arial,sans-serif;letter-spacing:.35em;outline:none}
+.lock-form button{margin:0}
+.lock-error{min-height:22px;margin:10px 0 0!important;color:#f1a9b1!important;font:12px Arial,sans-serif}
+#memoryAlbum[hidden],#memoryLock[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -125,7 +135,18 @@ So, save this evening for us. You deserve to feel celebrated, loved, and very sp
 <section class="panel reveal" id="memories">
 <div class="eyebrow">The little moments</div>
 <h2>Our memories, kept close</h2>
-<p class="sub">Tap any photo to see it a little closer. These ordinary moments became favourites because they were with you.</p>
+<p class="sub">A little private corner, just for us. There's a tiny key before the memories open.</p>
+<div class="memory-lock" id="memoryLock">
+  <div class="lock-mark" aria-hidden="true">♡</div>
+  <h3 style="margin:4px 0 8px">A little secret</h3>
+  <p>Enter the four-digit password to open our memories.</p>
+  <form class="lock-form" id="memoryPasswordForm">
+    <input id="memoryPassword" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" aria-label="Four-digit album password" autocomplete="off" required>
+    <button class="btn" type="submit">Unlock</button>
+  </form>
+  <p class="lock-error" id="memoryPasswordError" role="alert" aria-live="polite"></p>
+</div>
+<div id="memoryAlbum" hidden>
 <div class="photo-grid">
 <figure class="photo" data-photo="0"><img src="memory-01.jpg" alt="A mirror photo together" loading="lazy"><figcaption>Just us</figcaption></figure>
 <figure class="photo" data-photo="1"><img src="memory-02.jpg" alt="Food and little date-night memories" loading="lazy"><figcaption>Little date moments</figcaption></figure>
@@ -137,6 +158,7 @@ So, save this evening for us. You deserve to feel celebrated, loved, and very sp
 <figure class="photo" data-photo="7"><img src="memory-08.jpg" alt="A smiling selfie together by the Nile at night" loading="lazy"><figcaption>My favourite view is still us</figcaption></figure>
 </div>
 <p class="memory-end">More than places or pictures — it's always been the person beside me.</p>
+</div>
 </section>
 
 <section class="panel reveal" id="little-surprise">
@@ -170,6 +192,27 @@ So, save this evening for us. You deserve to feel celebrated, loved, and very sp
   'use strict';
   function initInvitation() {
     const byId = (id) => document.getElementById(id);
+
+    // Password gate for the memories album.
+    const memoryForm = byId('memoryPasswordForm');
+    if (memoryForm) {
+      memoryForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const entry = byId('memoryPassword');
+        const error = byId('memoryPasswordError');
+        if (entry.value === '1463') {
+          byId('memoryLock').hidden = true;
+          byId('memoryAlbum').hidden = false;
+          error.textContent = '';
+          entry.value = '';
+        } else {
+          error.textContent = 'That is not quite right. Try again, sweetheart.';
+          entry.value = '';
+          entry.focus();
+        }
+      });
+    }
+
 
     // Countdown (uses Cairo local time, UTC+2 for the event date).
     const eventDate = new Date('2026-12-20T16:00:00+02:00');
