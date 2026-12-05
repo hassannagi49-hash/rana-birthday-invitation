@@ -35,18 +35,12 @@ p{line-height:1.7}
 button{background:transparent;color:var(--cream);border:1px solid var(--gold);border-radius:30px;padding:15px 24px;font:12px Arial,sans-serif;letter-spacing:.12em}
 #yesMessage{display:none;color:var(--gold)}
 footer{text-align:center;padding:30px 10px 44px;color:#d9b7ae;font:10px Arial,sans-serif;letter-spacing:.12em}
-#invite{display:none}
+#invite{display:block}
 @media(max-width:370px){.panel{padding:24px 14px}.grid{gap:7px}.item strong{font-size:14px}.unit{min-width:54px}}
 </style>
 </head>
 <body>
 <main>
-<section id="locked" class="hero">
-<div class="eyebrow">A little something for you</div>
-<h1>For <em>Rana</em></h1><div class="line"></div>
-<p class="sub">Some moments are worth waiting for.<br>This little surprise will be ready for you soon.</p>
-<div class="eyebrow">A surprise is on its way · 13 December</div>
-</section>
 <div id="invite">
 <section class="hero">
 <div class="eyebrow">An invitation made with love</div>
@@ -90,18 +84,12 @@ So, save this evening for us. You deserve to feel celebrated, loved, and very sp
 </main>
 <script>
 (function(){
-  var now=new Date(), unlock=new Date("2026-12-13T00:00:00+02:00");
-  var locked=now<unlock;
-  document.getElementById("locked").style.display=locked?"flex":"none";
-  document.getElementById("invite").style.display=locked?"none":"block";
-  if(!locked){
-    var target=new Date("2026-12-20T16:00:00+02:00");
-    function tick(){
-      var n=Math.max(0,target-new Date()), vals=[Math.floor(n/86400000),Math.floor(n/3600000)%24,Math.floor(n/60000)%60,Math.floor(n/1000)%60], ids=["d","h","m","s"];
-      for(var i=0;i<4;i++)document.getElementById(ids[i]).textContent=String(vals[i]).padStart(2,"0");
-    }
-    tick();setInterval(tick,1000);
+  var target=new Date("2026-12-20T16:00:00+02:00");
+  function tick(){
+    var n=Math.max(0,target-new Date()), vals=[Math.floor(n/86400000),Math.floor(n/3600000)%24,Math.floor(n/60000)%60,Math.floor(n/1000)%60], ids=["d","h","m","s"];
+    for(var i=0;i<4;i++)document.getElementById(ids[i]).textContent=String(vals[i]).padStart(2,"0");
   }
+  tick();setInterval(tick,1000);
   document.getElementById("yes").addEventListener("click",function(){
     document.getElementById("yesMessage").style.display="block";
     this.textContent="IT'S A DATE ♥";
