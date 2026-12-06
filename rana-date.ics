@@ -1,13 +1,14 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Rana Birthday Invitation//EN
+PRODID:-//Rana Invitation//EN
+CALSCALE:GREGORIAN
 BEGIN:VEVENT
-UID:rana-birthday-20261220@example.invalid
-DTSTAMP:20261205T000000Z
+UID:rana-birthday-date-20261220T160000@example.local
+DTSTAMP:20261206T120000Z
 DTSTART:20261220T140000Z
-DTEND:20261220T170000Z
-SUMMARY:Rana's Birthday Evening
+DTEND:20261220T150000Z
+SUMMARY:A special evening for Rana
 LOCATION:Revolving Restaurant, Cairo Tower, Cairo, Egypt
-DESCRIPTION:Be ready at 4:00 PM. Formal dress is preferable.
+DESCRIPTION:A sunset, dinner, and one more memory together.
 END:VEVENT
 END:VCALENDAR
