@@ -607,17 +607,17 @@ body:before{
   function initInvitation() {
     const byId = (id) => document.getElementById(id);
 
-    const surpriseButton = byId('openSurprise');
+    const giftOpenButton = byId('openSurprise');
     const surpriseReveal = byId('surpriseReveal');
     const surpriseStage = document.querySelector('.surprise-stage');
-    if (surpriseButton && surpriseReveal && surpriseStage) {
+    if (giftOpenButton && surpriseReveal && surpriseStage) {
       surpriseButton.addEventListener('click', function () {
-        const isOpen = surpriseButton.getAttribute('aria-expanded') === 'true';
+        const isOpen = giftOpenButton.getAttribute('aria-expanded') === 'true';
         if (isOpen) return;
         surpriseStage.classList.add('is-open');
         surpriseReveal.hidden = false;
-        surpriseButton.setAttribute('aria-expanded', 'true');
-        surpriseButton.textContent = 'Your surprise is open, my love ♡';
+        giftOpenButton.setAttribute('aria-expanded', 'true');
+        giftOpenButton.textContent = 'Your surprise is open, my love ♡';
         surpriseReveal.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
     }
