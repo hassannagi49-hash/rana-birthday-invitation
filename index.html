@@ -611,7 +611,7 @@ body:before{
     const surpriseReveal = byId('surpriseReveal');
     const surpriseStage = document.querySelector('.surprise-stage');
     if (giftOpenButton && surpriseReveal && surpriseStage) {
-      surpriseButton.addEventListener('click', function () {
+      giftOpenButton.addEventListener('click', function () {
         const isOpen = giftOpenButton.getAttribute('aria-expanded') === 'true';
         if (isOpen) return;
         surpriseStage.classList.add('is-open');
