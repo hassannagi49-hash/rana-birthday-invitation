@@ -443,6 +443,34 @@ body:before{
 @media(max-width:600px){.rana-welcome{top:max(10px,env(safe-area-inset-top));width:calc(100vw - 22px);padding:14px 15px 13px;border-radius:16px}.rana-welcome-text{font-size:15px!important;line-height:1.48!important;margin-top:8px!important}}
 @media(prefers-reduced-motion:reduce){.rana-welcome{transition:none}}
 
+
+/* Interactive birthday surprise */
+.surprise-panel{text-align:center;overflow:hidden}
+.surprise-stage{max-width:620px;margin:30px auto 4px;padding:24px 18px 12px}
+.gift-box{position:relative;width:156px;height:142px;margin:10px auto 24px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.28));transition:transform .5s ease}
+.gift-body{position:absolute;left:13px;right:13px;bottom:0;height:92px;border:2px solid #e3c18a;border-radius:7px 7px 12px 12px;background:linear-gradient(135deg,#8c4058,#4b182b 75%);overflow:visible}
+.gift-ribbon{position:absolute;left:calc(50% - 10px);top:0;bottom:0;width:20px;background:linear-gradient(90deg,#d9ad70,#f0d5a2,#bd8a50)}
+.gift-lid{position:absolute;z-index:2;left:5px;right:5px;top:34px;height:25px;border:2px solid #e3c18a;border-radius:6px;background:linear-gradient(180deg,#a95b70,#6c2a40);transform-origin:12% 85%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.gift-lid:before,.gift-lid:after{content:"";position:absolute;width:36px;height:24px;border:5px solid #e3c18a;border-radius:70% 70% 8% 70%;top:-24px}
+.gift-lid:before{left:42px;transform:rotate(25deg)}
+.gift-lid:after{right:42px;transform:scaleX(-1) rotate(25deg)}
+.gift-bow{position:absolute;z-index:3;left:0;right:0;top:22px;color:#4b182b;font:26px Georgia,serif;text-align:center}
+.gift-spark{position:absolute;color:#e3c18a;font-size:23px;opacity:.85;animation:giftTwinkle 2.2s ease-in-out infinite}
+.spark-one{left:-9px;top:15px}.spark-two{right:-10px;top:48px;animation-delay:.5s}.spark-three{right:5px;top:0;font-size:18px;animation-delay:1s}
+@keyframes giftTwinkle{0%,100%{transform:scale(.75) rotate(0);opacity:.35}50%{transform:scale(1.2) rotate(18deg);opacity:1}}
+.surprise-open{margin:0 auto;min-width:min(100%,280px)}
+.surprise-stage.is-open .gift-lid{transform:translate(18px,-40px) rotate(24deg)}
+.surprise-stage.is-open .gift-box{transform:translateY(-5px) scale(1.04)}
+.surprise-reveal{margin:30px auto 0;padding:27px 24px;border:1px solid rgba(227,193,138,.72);border-radius:20px;background:linear-gradient(145deg,#5b2739 0%,#35101c 100%);box-shadow:inset 0 1px rgba(255,255,255,.07),0 15px 35px rgba(0,0,0,.2);text-align:left;animation:surpriseAppear .7s ease both}
+.surprise-reveal[hidden]{display:none}
+.surprise-reveal-kicker{color:#e3c18a;font:600 10px/1.5 Arial,sans-serif;letter-spacing:.2em;text-align:center}
+.surprise-reveal h3{margin:16px 0;color:#fff7ed;text-align:center;font:clamp(1.35rem,4vw,1.9rem)/1.25 Georgia,serif}
+.surprise-reveal p{color:#fff0e6;font:16px/1.8 Georgia,serif}
+.surprise-signoff{margin-top:22px!important;color:#e3c18a!important;font-style:italic;text-align:right}
+@keyframes surpriseAppear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.surprise-stage{padding:18px 5px 6px}.surprise-reveal{padding:22px 18px}.surprise-reveal p{font-size:15px;line-height:1.75}}
+@media(prefers-reduced-motion:reduce){.gift-spark,.surprise-reveal{animation:none}.gift-lid,.gift-box{transition:none}}
+
 </style>
 </head>
 <body>
@@ -471,19 +499,28 @@ body:before{
 </div>
 </section>
 
-<section class="panel reveal" id="date">
-<div class="eyebrow">Save this evening</div>
-<h2>Sunday, December 20, 2026</h2>
-<p class="sub">Be ready at <strong>4:00 PM</strong>.<br>Let's watch the sunset together.</p>
+<section class="panel reveal surprise-panel" id="date">
+  <div class="eyebrow">A little surprise, made just for you</div>
+  <h2>There's something waiting for you, Rana.</h2>
+  <p class="sub">I couldn't fit everything I wanted to say into an invitation… so I left you a little surprise instead.</p>
 
-<div class="details">
-<div class="detail"><small>Be ready</small><strong>4:00 PM</strong></div>
-<div class="detail"><small>Our destination</small><strong>Revolving Restaurant<br>Cairo Tower</strong></div>
-<div class="detail wide"><small>Dress code</small><strong>Formal dress is preferable</strong></div>
-</div>
-<a class="btn" href="https://maps.app.goo.gl/JvRxN7DEGRTnL83s8?g_st=ic" target="_blank" rel="noopener">Open our exact location ↗</a>
-<a class="btn" href="rana-date.ics" download>Add to calendar +</a>
-<p id="countdownComplete" class="sub" style="margin:22px auto 18px;max-width:620px;color:var(--gold);font-family:Georgia,serif;font-size:clamp(1.15rem,3vw,1.55rem);font-style:italic;line-height:1.6;">The next date is already in the making — and it will be even more beautiful than the last. ♥</p>
+  <div class="surprise-stage">
+    <div class="gift-box" id="surpriseGift" aria-hidden="true">
+      <div class="gift-lid"><span></span></div>
+      <div class="gift-body"><span class="gift-ribbon"></span><span class="gift-bow">♡</span></div>
+      <div class="gift-spark spark-one">✦</div>
+      <div class="gift-spark spark-two">✧</div>
+      <div class="gift-spark spark-three">♡</div>
+    </div>
+    <button class="btn surprise-open" id="openSurprise" type="button" aria-expanded="false" aria-controls="surpriseReveal">Open your surprise, Rana ♡</button>
+    <div class="surprise-reveal" id="surpriseReveal" hidden>
+      <div class="surprise-reveal-kicker">JUST FOR YOU · FROM HASSAN</div>
+      <h3>My favourite part of every chapter is still you.</h3>
+      <p>Rana, I wish I could wrap up all the little things I love about us and give them to you at once — every laugh, every look, every ordinary moment that became special because it was with you.</p>
+      <p>So here's my surprise: no matter how far the next chapter takes me, you are still my favourite person to come home to. This isn't goodbye to us. It's just another page in our story, and I can't wait for the pages we'll write together.</p>
+      <p class="surprise-signoff">All my love, always.<br>Hassan ♡</p>
+    </div>
+  </div>
 </section>
 
 <section class="panel reveal" id="letter">
@@ -569,6 +606,22 @@ body:before{
   'use strict';
   function initInvitation() {
     const byId = (id) => document.getElementById(id);
+
+    const surpriseButton = byId('openSurprise');
+    const surpriseReveal = byId('surpriseReveal');
+    const surpriseStage = document.querySelector('.surprise-stage');
+    if (surpriseButton && surpriseReveal && surpriseStage) {
+      surpriseButton.addEventListener('click', function () {
+        const isOpen = surpriseButton.getAttribute('aria-expanded') === 'true';
+        if (isOpen) return;
+        surpriseStage.classList.add('is-open');
+        surpriseReveal.hidden = false;
+        surpriseButton.setAttribute('aria-expanded', 'true');
+        surpriseButton.textContent = 'Your surprise is open, my love ♡';
+        surpriseReveal.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    }
+
 
     // Password gate for the memories album.
     const memoryForm = byId('memoryPasswordForm');
